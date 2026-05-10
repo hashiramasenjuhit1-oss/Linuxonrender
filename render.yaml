@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: linux-terminal
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    region: oregon
+    # Port 1000 is RESERVED for ZeroClaw daemon — ttyd uses 7681
+    port: 7681
+    healthCheckPath: /
+    envVars:
+      - key: TERM
+        value: xterm-256color
+      - key: WEB_PORT
+        value: "7681"
+      - key: SSH_PASSWORD
+        value: changeme123             # ← CHANGE THIS
+      - key: RCLONE_CONFIG_BASE64
+        value: ""                      # ← Paste your base64 rclone config here (see README)
